@@ -9,10 +9,18 @@
 (function () {
   'use strict';
   window.RADAR_APP_CONFIG = {
-    version: '1.1.3',                      // wersja ekranów aplikacji (widać ją w „Więcej → O aplikacji”)
+    version: '1.1.4',                      // wersja ekranów aplikacji (widać ją w „Więcej → O aplikacji”)
     worker: 'https://radar-epwr.festusus.workers.dev',
     site: 'https://radar-epwr.pl',
     coffee: 'https://buycoffee.to/radar-epwr',
+    // Baner na dole mapy radaru: zbiórka celowa. enabled:false wyłącza bez nowego APK (np. po zakończeniu zbiórki).
+    coffeeBanner: {
+      enabled: true, delaySec: 25,
+      url: 'https://buycoffee.to/radar-epwr/zbieramy-na-wlasna-antene-do-nasluchu-lotniczego',
+      title: '📡 Zbieramy na własną antenę',
+      text: 'Nasłuch zależy dziś od cudzego serwera. Pomóż uruchomić własny odbiór – cel 1800\u00a0zł.',
+      button: 'Wesprzyj zbiórkę'
+    },
     youtube: 'https://www.youtube.com/@radar-epwr-pl',
     telegram: 'https://t.me/RadarEpwr',
     telegramAlerts: 'https://t.me/alertlotniskowroclaw',

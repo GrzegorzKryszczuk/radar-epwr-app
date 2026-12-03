@@ -15,8 +15,8 @@
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="icon" href="/app/ikona-192.png">
 <link rel="apple-touch-icon" href="/app/ikona-192.png">
-<link rel="stylesheet" href="/app/app.css?v=9">
-<script src="/app/config.js?v=9"></script>
+<link rel="stylesheet" href="/app/app.css?v=10">
+<script src="/app/config.js?v=10"></script>
 <script src="/app/theme.js?v=6"></script>
 </head>
 <body>
@@ -66,6 +66,13 @@
     <div class="mapwrap">
       <div id="map" class="map" aria-label="Mapa samolotów nad Wrocławiem">Ładowanie radaru…</div>
       <div id="pogodaMap" class="map" hidden aria-label="Mapa pogody"></div>
+      <!-- Prośba o wsparcie: dół mapy, najwyżej 1/3 wysokości (zasady w app.js) -->
+      <aside class="cban" id="cban" hidden aria-label="Zbiórka na antenę do nasłuchu">
+        <button type="button" class="x" id="cbanX" aria-label="Zamknij">×</button>
+        <p><b id="cbanTitle">📡 Zbieramy na własną antenę</b> <span id="cbanText">Pomóż uruchomić własny nasłuch lotniczy.</span></p>
+        <div class="cask-a"><a class="btn sm coffee" id="cbanGo" href="https://buycoffee.to/radar-epwr/zbieramy-na-wlasna-antene-do-nasluchu-lotniczego" data-ext data-coffee>Wesprzyj zbiórkę</a>
+          <button type="button" class="btn sm ghost" id="cbanThanks">Już wsparłem 💜</button></div>
+      </aside>
       <!-- Pasek akcji wybranego samolotu (udostępnianie) -->
       <div class="selbar" id="selBar" hidden>
         <div class="sel-info"><b id="selCs">—</b><span id="selSub"></span></div>
@@ -218,6 +225,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="/app/native.js?v=8"></script>
-<script src="/app/app.js?v=13"></script>
+<script src="/app/app.js?v=14"></script>
 </body>
 </html>

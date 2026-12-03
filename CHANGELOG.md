@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03
+- Ekrany 1.1.4: baner zbiórki celowej „Zbieramy na własną antenę do nasłuchu lotniczego” (buycoffee.to) na dole mapy radaru (cała szerokość, najwyżej 1/3 wysokości). Od 3. uruchomienia, po 25 s na radarze, raz na sesję; po zamknięciu 7 dni (kolejne z rzędu 21), po „Postaw kawę” 30, po „Już wsparłem” 60 (to samo dotyczy karty w treści ekranów). Bez banera przy alarmie, po wejściu z powiadomienia o alarmie i przy karcie lotu. Wyłącznik `coffeeBanner` w `config.js`. Nie wymaga nowego APK.
+
 ## 2026-11-24
 - AirHelp zastąpiony przez Compensair (oznaczone linki partnerskie w liście Loty, oknie lotu i /lot): AirHelp w Travelpayouts nie ma linku do formularza roszczenia. Link `compensair.tpk.lv/8on4alU5` (sub ID „app”) → polski formularz `compensair.com/pl/check-flight.html`. Teksty prywatności/„Postaw kawę”/pobierz zaktualizowane. Nie wymaga nowego APK.
 - `web/app/app.js`, `app.css`, `index.html` · link AirHelp od razu pod wierszem odwołanego/opóźnionego (≥ 45 min) lotu na liście Loty – bez wchodzenia w okno lotu; „Reklama · partner”, `rel="sponsored"`. Nie wymaga nowego APK.

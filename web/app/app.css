@@ -194,6 +194,17 @@ main{flex:1 1 auto;min-height:0;position:relative}
 .cask .x{position:absolute;right:2px;top:2px}
 .cask-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
+/* baner na dole mapy radaru: cała szerokość, najwyżej 1/3 wysokości */
+.cban{position:absolute;left:0;right:0;bottom:0;z-index:1100;max-height:33.333%;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 12px;background:var(--card);border-top:3px solid var(--coffee2);color:var(--text);box-shadow:0 -8px 24px rgba(0,0,0,.35);animation:up .18s ease-out}
+.cban[hidden]{display:none}
+@media (max-height:640px){.cban{gap:4px;padding:6px 10px}.cban p{font-size:12px;line-height:1.25}.cban p b{font-size:15px}.cban p span{display:none}.cban .btn{min-height:32px}}
+.cban p{margin:0;padding-right:36px;font-size:13px;line-height:1.35;color:var(--text2)}
+.cban p b{display:block;color:var(--text);font:700 17px/1.2 var(--head)}
+.cban .x{position:absolute;right:2px;top:2px}
+.cban .cask-a{margin:0;flex-wrap:nowrap}
+.cban .btn{min-height:36px;padding-top:0;padding-bottom:0;white-space:nowrap}
+.cban .coffee{justify-content:center;border-radius:10px;font:700 15px var(--head);box-shadow:none;gap:6px}
+
 /* ---------- Więcej ---------- */
 .sec{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:22px 4px 8px}
 .card{padding:12px 14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}

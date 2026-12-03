@@ -738,15 +738,19 @@
   document.addEventListener('app:view', function (e) { if (e.detail === 'wiecej') { lsSet('app.moreSeen', '1'); $('moreBadge').hidden = true; renderTopics(); } });
   // Prośba o wsparcie – nienachalnie: karta W TREŚCI ekranu (nigdy okno, nigdy na mapie), tylko po dobrym momencie
   // (długi nasłuch, otwarty alarm z powiadomienia, udostępnienie). Zasady: od 5. uruchomienia, najwyżej raz na 30 dni
-  // (łącznie ze wszystkich miejsc), nie w trakcie alarmu; „Już wsparłem 💜” wycisza prośby na 7 dni.
-  var COFFEE_EVERY = 30 * 24 * 60 * MIN, COFFEE_THANKS = 7 * 24 * 60 * MIN;
+  // (osobno od banera na mapie, ale nie w tym samym tygodniu), nie w trakcie alarmu; „Już wsparłem 💜” wycisza prośby i baner na 60 dni.
+  var DAY = 24 * 60 * MIN;
+  var COFFEE_EVERY = 30 * DAY, COFFEE_THANKS = 60 * DAY, COFFEE_GAP = 7 * DAY;   // GAP: odstęp między kartą a banerem
   var coffeePending = null;
   function coffeeAllowed() {
     if (runs < 5) return false;
     if (Date.now() - +(lsGet('app.coffeeAsk') || 0) < COFFEE_EVERY) return false;
     if (Date.now() - +(lsGet('app.coffeeThanks') || 0) < COFFEE_THANKS) return false;
-    return $('abar').hidden;   // trwa alarm – nie prosimy
+    if (Date.now() - +(lsGet('app.bannerAt') || 0) < COFFEE_GAP) return false;
+    return !alarmNow();   // trwa alarm – nie prosimy
   }
+  function alarmNow() { return !$('abar').hidden || /^(emergency|radio|hijack)$/.test($('a77Pill').dataset.level || ''); }
+  function coffeeThanks() { lsSet('app.coffeeThanks', String(Date.now())); bannerWait(60, 0); N.toast('Dziękujemy! 💜 Przez dwa miesiące nie będziemy prosić.', 3500); }
   function coffeeMoment(lead) {
     if (!coffeeAllowed()) return;
     coffeePending = lead;
@@ -767,7 +771,7 @@
     if (head) head.after(el); else view.prepend(el);
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-cask], [data-coffee]'); if (!b) return;
-      if (b.dataset.cask === 'thanks') { lsSet('app.coffeeThanks', String(Date.now())); N.toast('Dziękujemy! 💜 Przez tydzień nie będziemy prosić.', 3500); }
+      if (b.dataset.cask === 'thanks') coffeeThanks();
       el.remove();
     });
   }
@@ -775,7 +779,57 @@
   function coffeeAfterShare() { coffeeMoment('Dzięki za udostępnienie! 💜'); }
   // Otwarty alarm z powiadomienia → prośba przy następnym wejściu na inny ekran niż mapa
   document.addEventListener('app:pushopen', function (e) { if (/hex=/.test(String(e.detail || ''))) coffeeMoment('Dzięki, że śledzisz alarmy z EPWR 🚨'); });
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-coffee]')) lsSet('app.coffeeAsk', String(Date.now())); });
+  document.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('[data-coffee]'))) return;
+    lsSet('app.coffeeAsk', String(Date.now())); bannerWait(30, 0); bannerClose();
+  });
+
+  // ----- Baner wsparcia na dole mapy radaru (najwyżej 1/3 wysokości) -----
+  // Od 3. uruchomienia, po `delaySec` sekundach patrzenia na radar, raz na sesję. Kolejny: po zamknięciu 7 dni
+  // (drugie i dalsze zamknięcie z rzędu: 21), po „Postaw kawę” 30, po „Już wsparłem” 60. Nie w trakcie alarmu,
+  // nie po wejściu z powiadomienia o alarmie, nie przy otwartej karcie lotu. Wyłącznik: config.js → coffeeBanner.
+  var BCFG = CFG.coffeeBanner || {};
+  var banner = { sec: 0, done: false, blocked: false };
+  // Odstęp w dniach i liczba zamknięć z rzędu. Dłuższej, już ustawionej przerwy krótsza nie skraca.
+  function bannerWait(days, streak) {
+    lsSet('app.bannerNext', String(Math.max(Date.now() + days * DAY, +(lsGet('app.bannerNext') || 0))));
+    lsSet('app.bannerStreak', String(streak));
+  }
+  function bannerClose() { var el = $('cban'); el.hidden = true; banner.done = banner.done || el.dataset.shown === '1'; }
+  function bannerContext() {   // czy w tej chwili baner może być na ekranie
+    return current === 'radar' && radar.mode === 'radar' && !!radar.map && !radar.sel && !alarmNow() &&
+      $('sheet').hidden && $('onb').hidden && !document.hidden && !document.querySelector('#map .pm-side:not([hidden])');
+  }
+  function bannerAllowed() {
+    var now = Date.now();
+    if (!BCFG.enabled || banner.blocked || runs < 3) return false;
+    if (now < +(lsGet('app.bannerNext') || 0)) return false;
+    if (now - +(lsGet('app.coffeeAsk') || 0) < COFFEE_GAP) return false;
+    return now - +(lsGet('app.coffeeThanks') || 0) >= COFFEE_THANKS;
+  }
+  function bannerTick() {
+    var el = $('cban');
+    if (banner.done) return;
+    // Już pokazany: chowamy na czas karty lotu / innego trybu / alarmu i przywracamy potem.
+    if (el.dataset.shown === '1') { el.hidden = banner.blocked || !bannerContext(); return; }
+    if (!bannerContext() || !bannerAllowed()) return;
+    if (++banner.sec < (BCFG.delaySec || 25)) return;
+    el.dataset.shown = '1'; el.hidden = false;
+    lsSet('app.bannerAt', String(Date.now()));
+    // Zignorowany (aplikacja zamknięta bez decyzji) też liczy się jak tydzień przerwy.
+    bannerWait(7, +(lsGet('app.bannerStreak') || 0));
+  }
+  setInterval(bannerTick, 1000);
+  $('cbanX').addEventListener('click', function () {
+    var n = +(lsGet('app.bannerStreak') || 0) + 1;
+    bannerWait(n >= 2 ? 21 : 7, n); bannerClose();
+  });
+  $('cbanThanks').addEventListener('click', function () { coffeeThanks(); bannerClose(); });
+  $('cbanGo').href = BCFG.url || CFG.coffee;
+  if (BCFG.title) $('cbanTitle').textContent = BCFG.title;
+  if (BCFG.text) $('cbanText').textContent = BCFG.text;
+  if (BCFG.button) $('cbanGo').textContent = BCFG.button;
+  document.addEventListener('app:pushopen', function (e) { if (/hex=/.test(String(e.detail || ''))) { banner.blocked = true; $('cban').hidden = true; } });
 
   // ===================== Aktualizacja aplikacji (APK z GitHub Releases) =====================
   // Worker /appver podaje najnowszą wydaną wersję (sprawdza GitHub co 2 h i wtedy wysyła push „aktualizacje”).

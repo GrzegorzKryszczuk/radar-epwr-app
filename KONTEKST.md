@@ -1,5 +1,5 @@
 # KONTEKST – radar-epwr-app (aplikacja Android Radar EPWR)
-Aktualizacja: 2026-11-16
+Aktualizacja: 2026-12-03
 
 ## Co to jest
 - Publiczne repo https://github.com/GrzegorzKryszczuk/radar-epwr-app: powłoka Capacitor `pl.radarepwr.app` + ekrany `web/app`, `web/lot`. Od teraz to TU robię commit/push/deploy wszystkiego o aplikacji (stała zgoda właściciela).
@@ -22,6 +22,11 @@ Aktualizacja: 2026-11-16
 
 - Nasłuch w aplikacji: zwykły <audio> BEZ Web Audio/crossOrigin (AudioContext poza gestem wyciszał dźwięk w WebView); Worker przepuszcza po Referer. Od 18.11 źródłem strumieni jest airband.kosma.pl (OPOS; epwr_twr/app2/del) zamiast LiveATC (od 16.11 nie odpowiadał przez nasz Worker); powłoka Capacitor ładuje https://radar-epwr.pl/app/, więc nowy APK nie jest potrzebny.
 - Wybór tematów push: localStorage `app.topics` + ciasteczko `radar_topics` (native.js loadChoice/saveChoice).
+
+## Baner zbiórki na mapie (2026-12-03, ekrany 1.1.4)
+- Dół mapy radaru, maks. 1/3 wysokości; treść, link i wyłącznik w `web/app/config.js` → `coffeeBanner` (zbiórka „antena do nasłuchu”, cel 1800 zł, koniec ok. 1.03.2027 – wtedy `enabled:false`).
+- Zasady (app.js): od 3. uruchomienia, po 25 s na radarze, raz na sesję; po zamknięciu 7 dni (kolejne 21), po wpłacie-kliknięciu 30, „Już wsparłem” 60; nie przy alarmie, karcie lotu, po pushu z alarmem. Karta „Postaw kawę” i baner nie w tym samym tygodniu.
+- Przed Google Play: sprawdzić, czy zewnętrzny link do wpłaty jest dozwolony.
 
 ## Reklamy partnerskie (2026-11-21)
 - `web/app/app.js` `partnerHtml()` (okno lotu w aplikacji) i `web/lot/lot.js` `partner()` (udostępniony lot): Compensair (odwołany/opóźniony ≥45 min) lub Kiwitaxi (przylot) pod kartą lotu; linki tpk.lv z sub ID „app”. Nie dawać na radar/nasłuch ani jako okna pełnoekranowe (zasady Play). Aplikacji jeszcze nie ma w Google Play – przy publikacji w opisie sklepu MUSI być zapis o linkach partnerskich/reklamach (treść w pamięci asystenta: „Aplikacja zawiera linki partnerskie (Compensair, Kiwitaxi)… oznaczone «Reklama · partner»”) i zaznaczyć „zawiera reklamy”.
