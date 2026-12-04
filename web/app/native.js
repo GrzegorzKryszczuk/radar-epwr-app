@@ -97,7 +97,7 @@
       });
     }).catch(function (e) {
       if (e && (e.name === 'AbortError' || /cancel/i.test(String(e.message || e)))) return;   // użytkownik zamknął menu
-      toast('Nie udało się udostępnić. Link: ' + url, 5000);
+      toast('Nie udało się udostępnić (' + String((e && (e.message || e.name)) || e).slice(0, 80) + '). Link: ' + url, 8000);
     });
   }
 

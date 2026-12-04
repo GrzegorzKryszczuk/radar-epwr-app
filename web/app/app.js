@@ -478,6 +478,7 @@
     var a = ($('eList')._list || [])[+(b.dataset.map || b.dataset.share)]; if (!a) return;
     if (b.dataset.map !== undefined) { location.hash = 'radar?hex=' + a.hex; return; }
     var url = a.hex ? CFG.site + '/lot/?hex=' + a.hex + '&cs=' + encodeURIComponent(String(a.ident || '').split(/[ ·,]/)[0]) : (a.rule === 'emergency' ? CFG.site + '/alert/' : CFG.site + '/');
+    N.toast('Otwieram udostępnianie…', 1500);   // natychmiastowa reakcja na stuknięcie
     N.share({ title: a.title, text: a.title + (a.ident ? ' · ' + a.ident : '') + ' – Radar EPWR', url: url, dialog: 'Udostępnij zdarzenie' }).then(coffeeAfterShare);
   });
   function renderBar() {
