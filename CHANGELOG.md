@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13
+- Ekrany 1.1.5: kolekcja kart samolotów. Kafelek „Kolekcja” w „Więcej”, skrypty zbierania `/kolekcja/*.js` w `web/app/index.html` (serwowane przez stronę), `native.js?v=9` otwiera `/kolekcja/` wewnątrz aplikacji (wspólny localStorage ze zbieraniem), radar `epwr-procedury.js?v=16` (zdarzenie `radarepwr:aircraft`).
+- Backport: `web/app` było starsze niż `app/` strony (podziękowanie dla Łukasza Podgórskiego, nowe pobieranie METAR) – przed `scripts/sync-do-strony.sh` zawsze sprawdź `diff -rq web/app "../RADAR EPWR/app"`.
+
 ## 2026-12-03
 - Ekrany 1.1.4: baner zbiórki celowej „Zbieramy na własną antenę do nasłuchu lotniczego” (buycoffee.to) na dole mapy radaru (cała szerokość, najwyżej 1/3 wysokości). Od 3. uruchomienia, po 25 s na radarze, raz na sesję; po zamknięciu 7 dni (kolejne z rzędu 21), po „Postaw kawę” 30, po „Już wsparłem” 60 (to samo dotyczy karty w treści ekranów). Bez banera przy alarmie, po wejściu z powiadomienia o alarmie i przy karcie lotu. Wyłącznik `coffeeBanner` w `config.js`. Nie wymaga nowego APK.
 

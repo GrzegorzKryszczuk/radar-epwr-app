@@ -311,3 +311,10 @@ body.doc h1{font-size:30px}body.doc h2{font-size:21px;margin-top:26px}body.doc p
 .pb-sub{display:block;font-size:14px;line-height:1.4;color:#27365f;margin:4px 0 10px}
 .pb-cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;font-size:16px;font-weight:700;color:#fff;background:#0D73FF}
 .pb-kiwitaxi .pb-cta{background:#411482}
+
+/* podziękowanie dla Łukasza Podgórskiego (źródło ADS-B) */
+.podz{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#14232b;border-radius:999px;padding:1px 11px 1px 8px;font-weight:600;text-decoration:none;box-shadow:0 0 0 2px rgba(255,255,255,.35);}
+.podz b{font-weight:800;}
+.podz:hover{box-shadow:0 0 0 2px #f03;}
+.podz-i{flex:0 0 auto;}
+.podz-t{font-weight:800;}

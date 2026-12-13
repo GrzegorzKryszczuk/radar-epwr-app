@@ -149,7 +149,7 @@
     if ($('v-radar').hidden) return;   // Leaflet na ukrytym ekranie ma zerowy rozmiar (zły zoom) – start przy pierwszym pokazaniu Radaru
     radar.loading = true;
     ensureLeaflet()
-      .then(function () { return load('/procedury/epwr-procedury.js?v=15'); })
+      .then(function () { return load('/procedury/epwr-procedury.js?v=16'); })
       .then(function () {
         $('map').textContent = '';
         radar.map = window.radarEpwrProcedury($('map'), { wind: window.radarEpwrWind, mode: radar.mode === 'proc' ? 'proc' : 'radar', onSelect: onSelect, focusHex: radar.pendingHex });
@@ -165,14 +165,14 @@
     $('pogodaMap').textContent = 'Ładowanie mapy pogody…';
     ensureLeaflet()
       .then(function () { return load('/pogoda/logika.js?v=2'); })
-      .then(function () { return window.radarEpwrKarta ? 0 : load('/procedury/epwr-procedury.js?v=15'); })
+      .then(function () { return window.radarEpwrKarta ? 0 : load('/procedury/epwr-procedury.js?v=16'); })
       .then(function () { return load('/pogoda/pogoda.js?v=5'); })
       .then(function () { $('pogodaMap').textContent = ''; radar.pg = window.radarEpwrPogoda($('pogodaMap'), { workerBase: W, params: '', flags: { lightning: false }, dock: $('pogodaDock') }); })
       .catch(function () { $('pogodaMap').textContent = 'Nie udało się wczytać mapy pogody.'; })
       .then(function () { radar.pgLoading = false; });
   }
   var FOOT = {
-    radar: 'Samoloty: adsb.lol / adsb.fi (ODbL) · mapa © OpenStreetMap · stuknij samolot: karta, ślad i udostępnianie',
+    radar: '<a class="podz" href="https://www.youtube.com/@lukaszpodgorski" target="_blank" rel="noopener"><svg class="podz-i" viewBox="0 0 24 17" width="17" height="12" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#f03"/><path d="M10 5l6 3.5-6 3.5z" fill="#fff"/></svg>Sygnał i pozycje samolotów dzięki <b>Łukaszowi Podgórskiemu</b> · kanał YouTube</a> · mapa © OpenStreetMap · stuknij samolot: karta, ślad i udostępnianie',
     proc: 'Procedury: AIP Polska (PAŻP) – ilustracja, nie do nawigacji · stuknij trasę lub samolot',
     pogoda: 'Opady: RainViewer · SIGMET/METAR/TAF: aviationweather.gov · ostrzeżenia IMGW · poglądowo, nie do nawigacji'
   };
@@ -184,7 +184,7 @@
     $('pogodaDock').hidden = !pog; $('v-radar').classList.toggle('pog', pog);
     if (!pog) $('v-radar').scrollTop = 0;
     $('selBar').hidden = pog || !radar.sel;
-    $('mapFoot').textContent = FOOT[m];
+    $('mapFoot').innerHTML = FOOT[m];
     if (pog) { initPogoda(); return; }
     if (radar.pg) radar.pg.setVisible(false);
     if (radar.map) { radar.map.setMode(m === 'proc' ? 'proc' : 'radar'); radar.map.refresh(); } else initMap();
@@ -237,8 +237,18 @@
       window.radarEpwrWind = { dir: c.wind_direction_10m, spd: c.wind_speed_10m };
       if (radar.map) radar.map.setWind(window.radarEpwrWind);
     }).catch(function () { $('wxW').textContent = 'pogoda niedostępna'; });
-    fetch(W + '/metar').then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
-      .then(function (t) { t = (t || '').trim(); if (/^(METAR|SPECI)?\s*EPWR/.test(t)) wx.metar = t; }).catch(function () {});
+    getMetar();
+  }
+  // METAR: najpierw /metar, a gdy to zawiedzie – JSON z /weather/metar?ids=EPWR (inny cache Workera); ponawiane przy otwarciu arkusza
+  function getMetar() {
+    function pick(t) { t = (t || '').trim().split('\n')[0].trim(); return /^(METAR|SPECI)?\s*EPWR/.test(t) ? t : ''; }
+    function from(path) {
+      return fetch(W + path, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); }).then(pick);
+    }
+    return from('/metar').catch(function () { return ''; }).then(function (t) {
+      return t || fetch(W + '/weather/metar?ids=EPWR', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function (j) { var raw = j && j.items && j.items[0] && j.items[0].raw; return raw ? pick(/^(METAR|SPECI)/.test(raw) ? raw : 'METAR ' + raw) : ''; }).catch(function () { return ''; });
+    }).then(function (t) { if (t) wx.metar = t; return wx.metar; });
   }
   $('wxStrip').addEventListener('click', function () {
     var c = (wx.d && wx.d.current) || {}, h = (wx.d && wx.d.hourly) || {}, w = wmo(c.weather_code, c.is_day);
@@ -258,7 +268,9 @@
       '<p class="note">Pas w użyciu podaje ATIS – tu szacunek z wiatru. Źródło: Open-Meteo, aviationweather.gov. Nie do nawigacji.</p>' +
       '<div class="acts"><a class="btn ghost" href="' + CFG.site + '/metar-epwr/">METAR rozkodowany po polsku</a><button type="button" class="btn ghost" id="shPog">Mapa opadów i burz</button></div>',
       function (b) {
-        b.querySelector('#shMetar').textContent = wx.metar || 'METAR chwilowo niedostępny.';
+        var mEl = b.querySelector('#shMetar');
+        mEl.textContent = wx.metar || 'Pobieram METAR…';
+        if (!wx.metar) getMetar().then(function (t) { mEl.textContent = t || 'METAR chwilowo niedostępny.'; });
         b.querySelector('#shPog').addEventListener('click', function () { closeSheet(); setMode('pogoda'); });
       });
   });
@@ -420,7 +432,7 @@
         if (r) r.addEventListener('click', function () {
           r.disabled = true; r.textContent = 'Szukam na radarze…';
           findOnRadar(f).then(function (hex) {
-            if (!hex) { r.disabled = false; r.textContent = 'Pokaż na radarze'; N.toast('Samolotu nie ma teraz w zasięgu radaru (60 NM wokół Wrocławia).', 4000); return; }
+            if (!hex) { r.disabled = false; r.textContent = 'Pokaż na radarze'; N.toast('Samolotu nie ma teraz w zasięgu radaru (150 km wokół Wrocławia).', 4000); return; }
             closeSheet(); location.hash = 'radar?hex=' + hex;
           }).catch(function () { r.disabled = false; r.textContent = 'Pokaż na radarze'; N.toast('Radar chwilowo niedostępny.'); });
         });

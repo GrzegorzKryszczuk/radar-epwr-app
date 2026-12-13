@@ -16,7 +16,7 @@
 <link rel="icon" href="/app/ikona-192.png">
 <link rel="apple-touch-icon" href="/app/ikona-192.png">
 <link rel="stylesheet" href="/app/app.css?v=10">
-<script src="/app/config.js?v=10"></script>
+<script src="/app/config.js?v=11"></script>
 <script src="/app/theme.js?v=6"></script>
 </head>
 <body>
@@ -81,7 +81,7 @@
     </div>
     <!-- Tryb Pogoda: tabele (METAR, opady, SIGMET) POD mapą, żeby jej nie zasłaniały -->
     <div class="pgdock" id="pogodaDock" hidden></div>
-    <p class="foot" id="mapFoot">Samoloty: adsb.lol / adsb.fi (ODbL) · mapa © OpenStreetMap · stuknij samolot: karta, ślad i udostępnianie</p>
+    <p class="foot" id="mapFoot"><a class="podz" href="https://www.youtube.com/@lukaszpodgorski" target="_blank" rel="noopener"><svg class="podz-i" viewBox="0 0 24 17" width="17" height="12" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#f03"/><path d="M10 5l6 3.5-6 3.5z" fill="#fff"/></svg>Sygnał i pozycje samolotów dzięki <b>Łukaszowi Podgórskiemu</b> · kanał YouTube</a> · mapa © OpenStreetMap · stuknij samolot: karta, ślad i udostępnianie</p>
   </section>
 
   <!-- ===================== LOTY ===================== -->
@@ -152,6 +152,7 @@
       <a class="tile" href="https://radar-epwr.pl/nasluch-atc/" data-ext><span aria-hidden="true">🎧</span><b>Poradnik nasłuchu</b><small>frazeologia ATC</small></a>
       <a class="tile" href="#loty" id="tileBoard"><span aria-hidden="true">🛫</span><b>Pełna tablica</b><small>wszystkie loty dnia</small></a>
       <a class="tile" href="https://7700.pl/" data-ext><span aria-hidden="true">🚨</span><b>7700.pl</b><small>alarmy squawk w Polsce</small></a>
+      <a class="tile" href="/kolekcja/?app=1"><span aria-hidden="true">🃏</span><b>Kolekcja</b><small>samoloty z radaru jako karty</small></a>
     </div>
 
     <h2 class="sec">Społeczność</h2>
@@ -177,7 +178,7 @@
     <h2 class="sec">O aplikacji</h2>
     <div class="card about">
       <p>Radar EPWR to hobbystyczny projekt o ruchu lotniczym nad Wrocławiem (lotnisko EPWR). Autor: Grzegorz Kryszczuk. Dane są poglądowe – <b>nie do nawigacji ani celów operacyjnych</b>.</p>
-      <p class="src">Źródła: samoloty – adsb.lol (ODbL), zapasowo adsb.fi · mapa – © OpenStreetMap · procedury – AIP Polska (PAŻP) · rozkład – FlightAware, Avionio · pogoda – Open-Meteo, aviationweather.gov, RainViewer, IMGW · trasy – adsbdb · zdjęcia – Planespotters · alarm squawk – 7700.pl · nasłuch – airband.kosma.pl (OPOS).</p>
+      <p class="src">Źródła: sygnał i pozycje samolotów – <a class="podz-t" href="https://www.youtube.com/@lukaszpodgorski" target="_blank" rel="noopener">Łukasza Podgórskiego</a>, twórca kanału YouTube (zapasowo adsb.lol, ODbL, i adsb.fi) · mapa – © OpenStreetMap · procedury – AIP Polska (PAŻP) · rozkład – FlightAware, Avionio · pogoda – Open-Meteo, aviationweather.gov, RainViewer, IMGW · trasy – adsbdb · zdjęcia – Planespotters · alarm squawk – 7700.pl · nasłuch – airband.kosma.pl (OPOS).</p>
       <p class="links"><a href="https://radar-epwr.pl/app/prywatnosc.html" data-ext>Polityka prywatności aplikacji</a> · <a href="https://radar-epwr.pl/regulamin/" data-ext>Regulamin</a> · <a href="https://radar-epwr.pl/" data-ext>radar-epwr.pl</a></p>
       <p class="ver" id="ver">Wersja</p>
       <button type="button" class="btn ghost full" id="upCheck" hidden>Sprawdź aktualizację</button>
@@ -224,7 +225,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="/app/native.js?v=8"></script>
-<script src="/app/app.js?v=14"></script>
+<script src="/app/native.js?v=9"></script>
+<script src="/app/app.js?v=15"></script>
+<script defer src="/kolekcja/logika.js?v=1"></script>
+<script defer src="/kolekcja/typy.js?v=1"></script>
+<script defer src="/kolekcja/store.js?v=1"></script>
 </body>
 </html>

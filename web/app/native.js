@@ -75,7 +75,7 @@
     var href = a.getAttribute('href');
     if (!href || href.charAt(0) === '#') return;
     var u; try { u = new URL(href, location.href); } catch (err) { return; }
-    var inApp = u.origin === location.origin && /^\/app\/(index\.html)?$/.test(u.pathname);   // inne strony (np. prywatność) – w karcie przeglądarki
+    var inApp = u.origin === location.origin && (/^\/app\/(index\.html)?$/.test(u.pathname) || /^\/kolekcja\/$/.test(u.pathname));   // /kolekcja/ w aplikacji (wspólny localStorage ze zbieraniem kart); inne strony (np. prywatność) – w karcie przeglądarki
     if (inApp) return;
     e.preventDefault();
     openExternal(u.href);
