@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23
+- Ekrany 1.1.6: przycisk „Udostępnij samolot” bezpośrednio w karcie samolotu na radarze (dotąd tylko w osobnym pasku pod kartą, który zasłaniały toast „Złapano…” i baner zbiórki); toast nie przechwytuje już dotknięć. `app.js?v=16`, `app.css?v=11`. Nie wymaga nowego APK.
+
 ## 2026-12-13
 - Ekrany 1.1.5: kolekcja kart samolotów. Kafelek „Kolekcja” w „Więcej”, skrypty zbierania `/kolekcja/*.js` w `web/app/index.html` (serwowane przez stronę), `native.js?v=9` otwiera `/kolekcja/` wewnątrz aplikacji (wspólny localStorage ze zbieraniem), radar `epwr-procedury.js?v=16` (zdarzenie `radarepwr:aircraft`).
 - Backport: `web/app` było starsze niż `app/` strony (podziękowanie dla Łukasza Podgórskiego, nowe pobieranie METAR) – przed `scripts/sync-do-strony.sh` zawsze sprawdź `diff -rq web/app "../RADAR EPWR/app"`.

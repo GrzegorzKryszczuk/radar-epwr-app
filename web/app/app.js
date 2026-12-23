@@ -139,11 +139,25 @@
     radar.sel = a;
     var bar = $('selBar');
     if (!a) { bar.hidden = true; return; }
+    cardShareBtn();
     $('selCs').textContent = String(a.flight || '').trim() || String(a.r || '').trim() || a.hex.toUpperCase();
     $('selSub').textContent = [a.t, a.r, altTxt(a)].filter(Boolean).join(' · ');
     bar.hidden = false;
   }
   $('selShare').addEventListener('click', function () { if (radar.sel) shareAircraft(radar.sel); });
+  // Przycisk Udostępnij W karcie samolotu (karta pochodzi z epwr-procedury.js; przycisk dokładamy poza jej treścią, żeby odświeżanie karty go nie kasowało)
+  function cardShareBtn() {
+    var side = document.querySelector('#map .pm-side');
+    if (!side) return;
+    var b = side.querySelector('.pm-share');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.className = 'pm-share';
+      b.textContent = 'Udostępnij samolot';
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (radar.sel) shareAircraft(radar.sel); });
+      side.appendChild(b);
+    }
+    document.body.classList.add('card-share');   // przycisk w karcie wystarcza – osobny pasek na dole znika (nie zasłania karty)
+  }
   function initMap() {
     if (radar.map || radar.loading) return;
     if ($('v-radar').hidden) return;   // Leaflet na ukrytym ekranie ma zerowy rozmiar (zły zoom) – start przy pierwszym pokazaniu Radaru
