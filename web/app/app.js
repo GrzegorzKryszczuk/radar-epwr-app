@@ -105,19 +105,36 @@
     if (typeof v !== 'number') return '';
     return v >= 6500 ? 'FL' + String(Math.round(v / 100)).padStart(3, '0') : Math.round(v / 50) * 50 + ' ft';
   }
+  // Własne menu udostępniania z linkami https (WhatsApp, X, Telegram, Facebook, kopiowanie) – działa nawet gdy systemowa wtyczka Share
+  // w aplikacji nic nie robi; „Inne aplikacje…” próbuje jeszcze menu systemowego.
+  function shareMenu(o) {
+    var full = (o.text ? o.text + ' ' : '') + o.url, q = encodeURIComponent(full), u = encodeURIComponent(o.url);
+    openSheet(o.dialog || 'Udostępnij', '<div class="acts">' +
+      '<a class="btn ghost" data-ext href="https://wa.me/?text=' + q + '">WhatsApp</a>' +
+      '<a class="btn ghost" data-ext href="https://twitter.com/intent/tweet?text=' + q + '">X (Twitter)</a>' +
+      '<a class="btn ghost" data-ext href="https://t.me/share/url?url=' + u + '&text=' + encodeURIComponent(o.text || '') + '">Telegram</a>' +
+      '<a class="btn ghost" data-ext href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">Facebook</a>' +
+      '<button type="button" class="btn ghost" id="shMore">Inne aplikacje…</button>' +
+      '<button type="button" class="btn ghost" id="shCopy">Kopiuj link</button></div>', function (b) {
+      b.querySelector('#shMore').addEventListener('click', function () { closeSheet(); N.share(o).then(coffeeAfterShare); });
+      b.querySelector('#shCopy').addEventListener('click', function () {
+        (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () { N.toast('Link skopiowany'); closeSheet(); coffeeAfterShare(); }, function () { N.toast('Link: ' + o.url, 6000); });
+      });
+      b.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[data-ext]')) coffeeAfterShare(); });
+    });
+  }
   function shareAircraft(a) {
     var cs = String(a.flight || '').trim() || String(a.r || '').trim() || a.hex.toUpperCase();
     var url = CFG.site + '/lot/?hex=' + encodeURIComponent(a.hex) + (cs ? '&cs=' + encodeURIComponent(cs) : '');
     var bits = [a.t, altTxt(a), typeof a.gs === 'number' ? Math.round(a.gs) + ' kt' : ''].filter(Boolean).join(' · ');
-    N.share({ title: 'Lot ' + cs + ' – Radar EPWR', text: '✈️ Śledzę lot ' + cs + (bits ? ' (' + bits + ')' : '') + ' nad Wrocławiem na żywo w Radar EPWR:', url: url, dialog: 'Udostępnij lot' })
-      .then(coffeeAfterShare);
+    shareMenu({ title: 'Lot ' + cs + ' – Radar EPWR', text: '✈️ Śledzę lot ' + cs + (bits ? ' (' + bits + ')' : '') + ' nad Wrocławiem na żywo w Radar EPWR:', url: url, dialog: 'Udostępnij lot' });
   }
   function shareBoardFlight(f, isDep) {
     var nr = flightNr(f), other = (isDep ? f.arrival : f.departure) || {}, leg = (isDep ? f.departure : f.arrival) || {};
     var place = cityOf(other.airport) || other.iata || '';
     var url = CFG.site + '/lot/?nr=' + encodeURIComponent(nr) + '&k=' + (isDep ? 'dep' : 'arr') + '&s=' + encodeURIComponent(String(leg.scheduled || '').slice(0, 16));
     var txt = (isDep ? '🛫 Lot ' + nr + ' Wrocław → ' + place : '🛬 Lot ' + nr + ' ' + place + ' → Wrocław') + ', planowo ' + (fhm(leg.scheduled) || '') + ' · ' + statusOf(f, isDep)[1] + '. Śledź na żywo w Radar EPWR:';
-    N.share({ title: 'Lot ' + nr + ' – Radar EPWR', text: txt, url: url, dialog: 'Udostępnij lot' }).then(coffeeAfterShare);
+    shareMenu({ title: 'Lot ' + nr + ' – Radar EPWR', text: txt, url: url, dialog: 'Udostępnij lot' });
   }
 
   // ===================== RADAR (mapa) =====================
@@ -490,8 +507,7 @@
     var a = ($('eList')._list || [])[+(b.dataset.map || b.dataset.share)]; if (!a) return;
     if (b.dataset.map !== undefined) { location.hash = 'radar?hex=' + a.hex; return; }
     var url = a.hex ? CFG.site + '/lot/?hex=' + a.hex + '&cs=' + encodeURIComponent(String(a.ident || '').split(/[ ·,]/)[0]) : (a.rule === 'emergency' ? CFG.site + '/alert/' : CFG.site + '/');
-    N.toast('Otwieram udostępnianie…', 1500);   // natychmiastowa reakcja na stuknięcie
-    N.share({ title: a.title, text: a.title + (a.ident ? ' · ' + a.ident : '') + ' – Radar EPWR', url: url, dialog: 'Udostępnij zdarzenie' }).then(coffeeAfterShare);
+    shareMenu({ title: a.title, text: a.title + (a.ident ? ' · ' + a.ident : '') + ' – Radar EPWR', url: url, dialog: 'Udostępnij zdarzenie' });
   });
   function renderBar() {
     var now = Date.now();
