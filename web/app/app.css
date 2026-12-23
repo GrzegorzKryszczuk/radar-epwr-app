@@ -318,8 +318,3 @@ body.doc h1{font-size:30px}body.doc h2{font-size:21px;margin-top:26px}body.doc p
 .podz:hover{box-shadow:0 0 0 2px #f03;}
 .podz-i{flex:0 0 auto;}
 .podz-t{font-weight:800;}
-
-/* przycisk Udostępnij w karcie samolotu na radarze */
-.pm-share{position:sticky;bottom:0;display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:10px;background:#0D73FF;color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.toast{pointer-events:none}
-.card-share .selbar{display:none}
