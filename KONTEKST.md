@@ -1,5 +1,5 @@
 # KONTEKST – radar-epwr-app (aplikacja Android Radar EPWR)
-Aktualizacja: 2026-12-03
+Aktualizacja: 2026-12-23
 
 ## Co to jest
 - Publiczne repo https://github.com/GrzegorzKryszczuk/radar-epwr-app: powłoka Capacitor `pl.radarepwr.app` + ekrany `web/app`, `web/lot`. Od teraz to TU robię commit/push/deploy wszystkiego o aplikacji (stała zgoda właściciela).
