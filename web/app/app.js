@@ -739,7 +739,7 @@
   // Funkcje z planów (config.js → features): kafelki pojawiają się same po włączeniu
   (function () {
     var t = $('tiles'), F = CFG.features;
-    if (F.gra.enabled) t.insertAdjacentHTML('beforeend', '<a class="tile" href="' + esc(F.gra.url) + '"><span aria-hidden="true">🎮</span><b>' + esc(F.gra.label) + '</b><small>' + esc(F.gra.desc) + '</small></a>');
+    if (F.gra.enabled) t.insertAdjacentHTML('beforeend', '<a class="tile" href="' + esc(F.gra.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">🎮</span><b>' + esc(F.gra.label) + '</b><small>' + esc(F.gra.desc) + '</small></a>');
     if (F.odbior.enabled) t.insertAdjacentHTML('beforeend', '<a class="tile" href="' + esc(F.odbior.url) + '"><span aria-hidden="true">🚗</span><b>Odbiór z lotniska</b><small>' + esc(F.odbior.desc) + '</small></a>');
   })();
 
