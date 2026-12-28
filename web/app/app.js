@@ -202,7 +202,10 @@
     try { if (f.contentWindow) f.contentWindow.postMessage({ plytaWidoczna: on }, location.origin); } catch (e) {}
   }
   $('plytaFrame').addEventListener('load', function () { plytaWidoczna(radar.mode === 'plyta' && current === 'radar'); });
+  var PLYTA_ON = !!(CFG.plyta3d && CFG.plyta3d.enabled);
+  document.querySelectorAll('#v-radar .seg button[data-mode="plyta"]').forEach(function (b) { b.hidden = !PLYTA_ON; });
   function setMode(m) {
+    if (m === 'plyta' && !PLYTA_ON) m = 'radar';
     radar.mode = m;
     document.querySelectorAll('#v-radar .seg button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false'); });
     var pog = m === 'pogoda', ply = m === 'plyta';

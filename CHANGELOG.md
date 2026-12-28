@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28 (wieczór)
+- Przełącznik „Płyta 3D” ukryty do premiery (29.12.2026, 20:00): `config.js` → `plyta3d: { enabled: false }`; włączenie `true` + synchronizacja (robi `scripts/plyta-premiera.sh` w repo strony).
+
 ## 2026-12-28
 - Ekrany 1.1.7: w widoku Radar czwarty przełącznik „Płyta 3D” (makieta lotniska z samolotami na żywo w ramce `/plyta/?embed=1`; ładuje się przy pierwszym wejściu, po zmianie zakładki lub ekranu jest wstrzymywana). CSP ekranu: `frame-src 'self'`. Nie wymaga nowego APK (ekrany serwuje strona).
 

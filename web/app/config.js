@@ -14,6 +14,7 @@
     site: 'https://radar-epwr.pl',
     coffee: 'https://buycoffee.to/radar-epwr',
     // Baner na dole mapy radaru: zbiórka celowa. enabled:false wyłącza bez nowego APK (np. po zakończeniu zbiórki).
+    plyta3d: { enabled: false },           // przełącznik „Płyta 3D” w widoku Radar (makieta /plyta/); premiera: true (scripts/plyta-premiera.sh w repo strony)
     coffeeBanner: {
       enabled: true, delaySec: 25,
       url: 'https://buycoffee.to/radar-epwr/zbieramy-na-wlasna-antene-do-nasluchu-lotniczego',
