@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-28
+- Ekrany 1.1.7: w widoku Radar czwarty przełącznik „Płyta 3D” (makieta lotniska z samolotami na żywo w ramce `/plyta/?embed=1`; ładuje się przy pierwszym wejściu, po zmianie zakładki lub ekranu jest wstrzymywana). CSP ekranu: `frame-src 'self'`. Nie wymaga nowego APK (ekrany serwuje strona).
+
 ## 2026-12-23
 - Ekrany 1.1.6: „Udostępnij” (pasek pod kartą samolotu, lot z tablicy, zdarzenia) otwiera własne menu z linkami https (WhatsApp, X, Telegram, Facebook, Kopiuj link, Inne aplikacje…) tak jak „Poleć aplikację” – systemowa wtyczka Share w aplikacji nic nie robiła po dotknięciu. `app.js?v=16`. Nie wymaga nowego APK.
 

@@ -191,31 +191,44 @@
   var FOOT = {
     radar: '<a class="podz" href="https://www.youtube.com/@lukaszpodgorski" target="_blank" rel="noopener"><svg class="podz-i" viewBox="0 0 24 17" width="17" height="12" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#f03"/><path d="M10 5l6 3.5-6 3.5z" fill="#fff"/></svg>Sygnał i pozycje samolotów dzięki <b>Łukaszowi Podgórskiemu</b> · kanał YouTube</a> · mapa © OpenStreetMap · stuknij samolot: karta, ślad i udostępnianie',
     proc: 'Procedury: AIP Polska (PAŻP) – ilustracja, nie do nawigacji · stuknij trasę lub samolot',
+    plyta: 'Makieta 3D: OpenStreetMap, GUGiK, AIP Polska · ruch na żywo · przeciągnij, by obracać, dwa palce – przybliżenie',
     pogoda: 'Opady: RainViewer · SIGMET/METAR/TAF: aviationweather.gov · ostrzeżenia IMGW · poglądowo, nie do nawigacji'
   };
+  // Płyta 3D: ramka z /plyta/?embed=1 ładuje się dopiero przy pierwszym wejściu; gdy zakładka jest schowana (inny tryb lub inny ekran
+  // aplikacji), makieta dostaje komunikat o wstrzymaniu (render i odpytywanie ruchu stają).
+  function plytaWidoczna(on) {
+    var f = $('plytaFrame');
+    if (on && !f.getAttribute('src')) f.setAttribute('src', '/plyta/?embed=1');
+    try { if (f.contentWindow) f.contentWindow.postMessage({ plytaWidoczna: on }, location.origin); } catch (e) {}
+  }
+  $('plytaFrame').addEventListener('load', function () { plytaWidoczna(radar.mode === 'plyta' && current === 'radar'); });
   function setMode(m) {
     radar.mode = m;
     document.querySelectorAll('#v-radar .seg button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.mode === m ? 'true' : 'false'); });
-    var pog = m === 'pogoda';
-    $('map').hidden = pog; $('pogodaMap').hidden = !pog;
+    var pog = m === 'pogoda', ply = m === 'plyta';
+    $('map').hidden = pog || ply; $('pogodaMap').hidden = !pog; $('plytaFrame').hidden = !ply;
     $('pogodaDock').hidden = !pog; $('v-radar').classList.toggle('pog', pog);
     if (!pog) $('v-radar').scrollTop = 0;
-    $('selBar').hidden = pog || !radar.sel;
+    $('selBar').hidden = pog || ply || !radar.sel;
     $('mapFoot').innerHTML = FOOT[m];
+    plytaWidoczna(ply);
     if (pog) { initPogoda(); return; }
     if (radar.pg) radar.pg.setVisible(false);
+    if (ply) return;
     if (radar.map) { radar.map.setMode(m === 'proc' ? 'proc' : 'radar'); radar.map.refresh(); } else initMap();
   }
   document.querySelectorAll('#v-radar .seg button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
   function radarFocus(hex) {
     hex = String(hex || '').toLowerCase();
     if (!/^[0-9a-f]{6}$/.test(hex)) return;
-    if (radar.mode === 'pogoda') setMode('radar');
+    if (radar.mode === 'pogoda' || radar.mode === 'plyta') setMode('radar');
     if (radar.map) { if (!radar.map.select(hex)) N.toast('Szukam samolotu na radarze…'); }
     else { radar.pendingHex = hex; initMap(); }
   }
   document.addEventListener('app:view', function (e) {
+    plytaWidoczna(e.detail === 'radar' && radar.mode === 'plyta');
     if (e.detail !== 'radar') return;
+    if (radar.mode === 'plyta') return;
     if (radar.mode === 'pogoda') initPogoda();
     else if (radar.map) radar.map.refresh(); else initMap();
   });

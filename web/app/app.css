@@ -318,3 +318,7 @@ body.doc h1{font-size:30px}body.doc h2{font-size:21px;margin-top:26px}body.doc p
 .podz:hover{box-shadow:0 0 0 2px #f03;}
 .podz-i{flex:0 0 auto;}
 .podz-t{font-weight:800;}
+
+/* zakładka „Płyta 3D”: makieta /plyta/ w ramce na całą mapę */
+.map.frame{border:0;width:100%;height:100%;display:block;background:#05070d}
+.map.frame[hidden]{display:none}

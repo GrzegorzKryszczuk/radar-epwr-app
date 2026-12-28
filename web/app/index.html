@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Ścisła polityka treści: tylko nasze skrypty (bez skryptów reklam i analityki), połączenia tylko do znanych źródeł danych.
      Ta strona działa w aplikacji Android z dostępem do mostu natywnego (Capacitor) – nie wolno tu dodawać obcych skryptów. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob: https://radar-epwr.festusus.workers.dev; connect-src 'self' https://radar-epwr.festusus.workers.dev https://7700.pl https://api.open-meteo.com https://api.rainviewer.com https://api.adsbdb.com https://vrs-standing-data.adsb.lol https://api.planespotters.net; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob: https://radar-epwr.festusus.workers.dev; connect-src 'self' https://radar-epwr.festusus.workers.dev https://7700.pl https://api.open-meteo.com https://api.rainviewer.com https://api.adsbdb.com https://vrs-standing-data.adsb.lol https://api.planespotters.net; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1220">
@@ -56,6 +56,7 @@
       <button type="button" role="tab" data-mode="radar" aria-selected="true">Radar</button>
       <button type="button" role="tab" data-mode="proc" aria-selected="false">Procedury</button>
       <button type="button" role="tab" data-mode="pogoda" aria-selected="false">Pogoda</button>
+      <button type="button" role="tab" data-mode="plyta" aria-selected="false">Płyta 3D</button>
     </div>
     <button type="button" class="wxstrip" id="wxStrip" aria-label="Pogoda na lotnisku – szczegóły">
       <span class="wx-ico" id="wxIco" aria-hidden="true">·</span>
@@ -66,6 +67,7 @@
     <div class="mapwrap">
       <div id="map" class="map" aria-label="Mapa samolotów nad Wrocławiem">Ładowanie radaru…</div>
       <div id="pogodaMap" class="map" hidden aria-label="Mapa pogody"></div>
+      <iframe id="plytaFrame" class="map frame" title="Makieta 3D płyty lotniska Wrocław z samolotami na żywo" hidden></iframe>
       <!-- Prośba o wsparcie: dół mapy, najwyżej 1/3 wysokości (zasady w app.js) -->
       <aside class="cban" id="cban" hidden aria-label="Zbiórka na antenę do nasłuchu">
         <button type="button" class="x" id="cbanX" aria-label="Zamknij">×</button>
